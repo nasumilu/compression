@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Nasumilu, LCC
+ * SPDX-License-Identifier: MIT
+ */
+
 import io.nasumilu.compression.blosc.internal.BloscCompressionProvider;
 import io.nasumilu.compression.blosc.internal.BloscDecompressionProvider;
 import org.jspecify.annotations.NullMarked;

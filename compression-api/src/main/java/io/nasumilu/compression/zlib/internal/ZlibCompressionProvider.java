@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Nasumilu, LCC
+ * SPDX-License-Identifier: MIT
+ */
+
 package io.nasumilu.compression.zlib.internal;
 
 import io.nasumilu.compression.spi.CompressionProvider;

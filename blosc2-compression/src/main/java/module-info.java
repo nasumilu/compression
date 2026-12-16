@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Nasumilu, LCC
+ * SPDX-License-Identifier: MIT
+ */
 import io.nasumilu.compression.blosc2.internal.Blosc2CompressionProvider;
 import io.nasumilu.compression.blosc2.internal.Blosc2DecompressionProvider;
 import io.nasumilu.compression.spi.CompressionProvider;

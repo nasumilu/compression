@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Nasumilu, LCC
+ * SPDX-License-Identifier: MIT
+ */
 package io.nasumilu.compression.blosc2;
 
 import io.nasumilu.compression.blosc2.ffm.blosc2_h;

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Nasumilu, LCC
+ * SPDX-License-Identifier: MIT
+ */
+
 import org.jspecify.annotations.NullMarked;
 
 /**

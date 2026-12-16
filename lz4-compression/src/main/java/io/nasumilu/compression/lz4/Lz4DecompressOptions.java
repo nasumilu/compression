@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Nasumilu, LCC
+ * SPDX-License-Identifier: MIT
+ */
+
 package io.nasumilu.compression.lz4;
 
 import io.nasumilu.compression.DecompressionOptions;
