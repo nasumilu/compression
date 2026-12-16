@@ -4,7 +4,9 @@
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/blosc-compression/native/c-blosc" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/blosc2-compression/native/c-blosc2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/brotli-compression/native/brotli" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/lz4-compression/native/lz4" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/snappy-compression/native/snappy" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/zstd-compression/native/zstd" vcs="Git" />
   </component>
 </project>

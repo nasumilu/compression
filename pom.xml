@@ -12,10 +12,20 @@
     <licenses>
         <license>
             <name>MIT License</name>
-            <url>https://opensource.org/licenses/MIT</url>
+            <url>https://opensource.org</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
+
+    <developers>
+        <developer>
+            <name>Michael Lucas</name>
+            <email>mlucas@nasumilu.io</email>
+            <organization>Nasumilu, LLC</organization>
+            <organizationUrl>https://nasumilu.io</organizationUrl>
+        </developer>
+    </developers>
+
     <modules>
         <module>compression-api</module>
         <module>blosc-compression</module>
