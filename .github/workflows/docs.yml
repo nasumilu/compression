@@ -30,25 +30,13 @@ jobs:
           java-version: "25"
           cache: "maven"
 
-      - name: Set up Zig 0.16
-        uses: mlugg/setup-zig@v2
-        with:
-          version: "0.16.0"
-
-      - name: Install jextract
-        run: |
-          curl -fsSL --retry 3 https://download.java.net/java/early_access/jextract/25/2/openjdk-25-jextract+2-4_linux-x64_bin.tar.gz -o jextract.tar.gz
-          sudo mkdir -p /usr/local/jextract-25
-          sudo tar -xzf jextract.tar.gz -C /usr/local/jextract-25 --strip-components=1
-          echo "/usr/local/jextract-25/bin" >> $GITHUB_PATH
-
-      - name: Build & aggregate Javadocs
-        run: mvn -B clean verify -DskipTests
+      - name: Generate Javadocs
+        run: mvn -B javadoc:aggregate
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./docs"
+          path: "./docs/apidocs"
 
   deploy-docs:
     environment:
