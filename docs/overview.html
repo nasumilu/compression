@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compression API Overview</title>
+</head>
+<body>
+<p>
+    <strong>Compression API</strong> provides a Java Service Provider Interface (SPI) for working with
+    compression codecs and native implementations on Java 25, backed by Foreign Function &amp;
+    Memory (FFM) bindings and native/Zig components (such as <code>blosc-compression</code>).
+</p>
+
+<h1>Scope of This Documentation</h1>
+<ul>
+    <li><strong>Public SPI &amp; API:</strong> Core interfaces, codecs, and service-provider contracts intended for callers and SPI implementers.</li>
+    <li><strong>Excluded Packages &amp; Modules:</strong> Internal classes, generated FFM/<code>jextract</code> bindings, test packages, and <code>compression-tck</code> are omitted from the public API reference.</li>
+</ul>
+
+<h2>Licensing</h2>
+<p>
+    The Java Compression SPI in this repository is licensed under the <strong>MIT License</strong>
+    (see <code>LICENSE</code> in the repository root).
+</p>
+<p>
+    Git submodules and native compression libraries included or built with this project are governed
+    by their own respective licenses. See <code>THIRD-PARTY-LICENSES.md</code> (or <code>LICENSES/</code>)
+    and each submodule's license file for exact terms and attributions.
+</p>
+</body>
+</html>

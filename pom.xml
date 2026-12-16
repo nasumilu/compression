@@ -9,6 +9,13 @@
     <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>Compression</name>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
     <modules>
         <module>compression-api</module>
         <module>blosc-compression</module>
@@ -159,6 +166,7 @@
                 <inherited>false</inherited>
                 <configuration>
                     <outputDirectory>${project.basedir}/docs</outputDirectory>
+                    <overview>${project.basedir}/docs/overview.html</overview>
                     <windowtitle>Compression API ${project.version}</windowtitle>
                     <doctitle>Compression API ${project.version}</doctitle>
                     <skippedModules>compression-tck</skippedModules>

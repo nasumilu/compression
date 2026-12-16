@@ -135,3 +135,9 @@ Codec modules compile the native library with Zig and generate Panama bindings w
 ```bash
 mvn verify
 ```
+
+## License
+
+The Java sources are under the [MIT License](LICENSE). Copyright (c) 2026 Michael Lucas.
+
+Native libraries built from the Git submodules keep their own licenses. The list, including code that is compiled into the jars and code that is only present in a submodule checkout, is in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
