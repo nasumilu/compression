@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.nasumilu</groupId>
+        <artifactId>compression</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <name>Compression :: API</name>
+    <artifactId>compression-api</artifactId>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+                <configuration>
+                    <useModulePath>true</useModulePath>
+                    <argLine>
+                        --add-reads nasumilu.gzip.compression=nasumilu.compression.test,org.junit.jupiter.api,org.junit.jupiter.params
+                        --add-opens nasumilu.gzip.compression/io.nasumilu.compression.gzip=org.junit.platform.commons
+
+                        --add-reads nasumilu.zlib.compression=nasumilu.compression.test,org.junit.jupiter.api,org.junit.jupiter.params
+                        --add-opens nasumilu.zlib.compression/io.nasumilu.compression.zlib=org.junit.platform.commons
+                    </argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

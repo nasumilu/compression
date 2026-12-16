@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.nasumilu</groupId>
+        <artifactId>compression</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <name>Compression :: Brotli</name>
+    <artifactId>brotli-compression</artifactId>
+    <version>1.2.1</version>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>io.nasumilu</groupId>
+            <artifactId>compression-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>io.nasumilu</groupId>
+            <artifactId>compression-tck</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>zig-build-brotli</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration>
+                            <workingDirectory>${native.dir}</workingDirectory>
+                            <executable>${zig.bin}</executable>
+                            <arguments>
+                                <argument>build</argument>
+                                <argument>--prefix</argument>
+                                <argument>${project.build.directory}/native-out</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>jextract-brotli</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration>
+                            <executable>${jextract.bin}</executable>
+                            <arguments>
+                                <argument>--output</argument>
+                                <argument>${project.build.directory}/generated-sources/jextract</argument>
+                                <argument>--target-package</argument>
+                                <argument>io.nasumilu.compression.brotli.ffm</argument>
+                                <argument>-I</argument>
+                                <argument>${native.dir}/brotli/c/include</argument>
+                                <argument>@${native.dir}/includes.txt</argument>
+                                <argument>${native.dir}/brotli_all.h</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>add-jextract-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>add-source</goal></goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.build.directory}/generated-sources/jextract</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-native-lib</id>
+                        <phase>process-resources</phase>
+                        <goals><goal>copy-resources</goal></goals>
+                        <configuration>
+                            <outputDirectory>${project.build.outputDirectory}/native/brotli</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.build.directory}/native-out</directory>
+                                    <includes>
+                                        <include>**/*.so</include>
+                                        <include>**/*.dylib</include>
+                                        <include>**/*.dll</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <useModulePath>true</useModulePath>
+                    <argLine>
+                        --enable-native-access=nasumilu.brotli.compression
+                        --add-reads nasumilu.brotli.compression=nasumilu.compression.test,org.junit.jupiter.api,org.junit.jupiter.params
+                        --add-opens nasumilu.brotli.compression/io.nasumilu.compression.brotli=org.junit.platform.commons
+                    </argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

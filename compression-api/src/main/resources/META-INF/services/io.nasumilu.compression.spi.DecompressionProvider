@@ -1,0 +1,2 @@
+io.nasumilu.compression.gzip.internal.GzipDecompressionProvider
+io.nasumilu.compression.zlib.internal.ZlibDecompressionProvider

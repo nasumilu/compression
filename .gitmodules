@@ -1,0 +1,18 @@
+[submodule "zstd-compression/native/zstd"]
+	path = zstd-compression/native/zstd
+	url = https://github.com/meta/zstd.git
+[submodule "blosc-compression/native/c-blosc"]
+	path = blosc-compression/native/c-blosc
+	url = https://github.com/Blosc/c-blosc.git
+[submodule "blosc2-compression/native/c-blosc2"]
+	path = blosc2-compression/native/c-blosc2
+	url = https://github.com/Blosc/c-blosc2.git
+[submodule "lz4-compression/native/lz4"]
+	path = lz4-compression/native/lz4
+	url = https://github.com/lz4/lz4.git
+[submodule "snappy-compression/native/snappy"]
+	path = snappy-compression/native/snappy
+	url = https://github.com/google/snappy.git
+[submodule "brotli-compression/native/brotli"]
+	path = brotli-compression/native/brotli
+	url = https://github.com/google/brotli.git

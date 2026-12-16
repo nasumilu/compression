@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/blosc-compression/native/c-blosc" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/blosc2-compression/native/c-blosc2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/lz4-compression/native/lz4" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/zstd-compression/native/zstd" vcs="Git" />
+  </component>
+</project>

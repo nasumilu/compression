@@ -1,0 +1,8 @@
+--include-function snappy_compress
+--include-function snappy_uncompress
+--include-function snappy_max_compressed_length
+--include-function snappy_uncompressed_length
+--include-function snappy_validate_compressed_buffer
+--include-constant SNAPPY_OK
+--include-constant SNAPPY_INVALID_INPUT
+--include-constant SNAPPY_BUFFER_TOO_SMALL
